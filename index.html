@@ -192,6 +192,8 @@
       font-weight: 420;
     }
 
+    .role + .role { margin-top: -4px; }
+
     .line {
       margin: 0;
       max-width: 28rem;
@@ -243,6 +245,15 @@
         <h2><a href="https://www.athenaaic.com/">Athena AI Consulting</a></h2>
         <p class="role">AI Research Engineer</p>
         <p class="line">LLM and deep learning solutions for financial research, procurement, and quality assurance.</p>
+      </div>
+    </section>
+
+    <section class="stratum" data-year="2024" data-depth="Graduated" data-stage="0.75">
+      <div class="plate">
+        <p class="when">May 2024</p>
+        <h2>Vanderbilt</h2>
+        <p class="role">BS, Computer Science, 2020 — 2024</p>
+        <p class="role">MS, Computer Science, 2022 — 2024</p>
       </div>
     </section>
 
@@ -493,10 +504,9 @@
 
     function swimBox(creature) {
       const mobile = state.w < 760;
-      const lineX = mobile ? state.w - 42 : state.w * 0.78;
       const left = mobile ? 18 : Math.round(state.w * 0.08);
-      const right = Math.max(left + 80, lineX - 36);
-      return { left, right, top: creature.homeTop, bot: creature.homeBot };
+      const right = mobile ? state.w - 22 : state.w - Math.round(state.w * 0.05);
+      return { left, right: Math.max(left + 80, right), top: creature.homeTop, bot: creature.homeBot };
     }
 
     function boundsFor(creature) {
